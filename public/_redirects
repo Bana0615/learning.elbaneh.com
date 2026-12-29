@@ -2,6 +2,10 @@
 # Format: <source> <destination> [code]
 # Docs: https://developers.cloudflare.com/pages/configuration/redirects/
 
-# Legacy freecodecamp.elbaneh.com redirects (enable or customize as paths migrate)
-# /legacy-project/    /freecodecamp/legacy-project/    301
-# /responsive-web-design/    /freecodecamp/    301
+# Legacy freecodecamp.elbaneh.com paths
+/responsive-web-design/    /freecodecamp/responsive-web-design/    301
+/responsive-web-design/*    /freecodecamp/responsive-web-design/:splat    301
+/javascript-algorithms-and-data-structures-v8/    /freecodecamp/javascript-algorithms-and-data-structures-v8/    301
+/javascript-algorithms-and-data-structures-v8/*    /freecodecamp/javascript-algorithms-and-data-structures-v8/:splat    301
+/learn-golang-handbook/    /freecodecamp/learn-golang-handbook/    301
+/learn-golang-handbook/*    /freecodecamp/learn-golang-handbook/:splat    301
