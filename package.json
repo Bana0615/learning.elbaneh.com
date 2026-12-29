@@ -1,6 +1,7 @@
 {
-  "name": "replace-with-your-project-name",
-  "version": "1.0.0",
+  "name": "learning.elbaneh.com",
+  "version": "0.1.0",
+  "description": "Personal learning hub tracking courses, certifications, notes, code snippets, and interactive apps.",
   "private": true,
   "packageManager": "pnpm@12.9.1",
   "scripts": {

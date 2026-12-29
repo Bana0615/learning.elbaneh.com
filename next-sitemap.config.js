@@ -1,6 +1,6 @@
 /** @type {import('next-sitemap').IConfig} */
 module.exports = {
-  siteUrl: 'https://replace-with-your-site-url.com',
+  siteUrl: 'https://learning.elbaneh.com',
   generateRobotsTxt: true,
   trailingSlash: true,
   robotsTxtOptions: {

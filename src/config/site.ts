@@ -1,34 +1,29 @@
 /**
- * Global site configuration boilerplate for Project-Wingman.
- * Replace placeholders when initializing a new project.
+ * Global site configuration for learning.elbaneh.com.
  */
 export const siteConfig = {
-  name: 'REPLACE_SITE_NAME',
-  shortName: 'REPLACE_SHORT_NAME',
-  titleTemplate: '%s | REPLACE_SITE_NAME — Buffalo, NY',
-  defaultTitle: 'REPLACE_SITE_NAME — Buffalo, NY',
-  description: 'REPLACE_WITH_CONCISE_SITE_DESCRIPTION_KEEP_UNDER_120_CHARS_FOR_CARD_SAFETY',
-  url: 'https://replace-with-your-site-url.com',
+  name: 'Learning Hub',
+  shortName: 'Learning',
+  titleTemplate: '%s | Learning Hub',
+  defaultTitle: 'Learning Hub',
+  description: 'Personal learning hub tracking courses, certifications, notes, and interactive apps.',
+  url: 'https://learning.elbaneh.com',
   ogImage: '/images/og-default.png',
   locale: 'en_US',
   creator: {
-    name: 'One Buffalo Labs',
-    url: 'https://onebuffalolabs.com',
-    twitter: '@replace_twitter_handle',
+    name: 'Andrew Elbaneh',
+    url: 'https://elbaneh.com',
+    twitter: '',
   },
-  // Optional: Set to null or remove if project is purely digital/SaaS/open-source
-  business: {
-    type: 'LocalBusiness' as const,
-    priceRange: '$$',
-    city: 'Buffalo',
-    region: 'NY',
-    country: 'US',
-    coordinates: {
-      latitude: 42.8864,
-      longitude: -78.8784,
-    },
-  },
-  keywords: ['REPLACE_KEYWORD_1', 'REPLACE_KEYWORD_2', 'Buffalo NY', 'One Buffalo Labs'],
+  business: null,
+  keywords: [
+    'learning hub',
+    'freeCodeCamp',
+    'Coursera',
+    'certifications',
+    'course notes',
+    'Andrew Elbaneh',
+  ],
 };
 
 export type SiteConfig = typeof siteConfig;

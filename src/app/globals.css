@@ -1,10 +1,18 @@
 @import 'tailwindcss';
 
 @theme {
-  /* Color Palette - Replace THIS */
-  --color-obl-red: #e7042d;
-  --color-obl-blue: #003091;
-  --color-obl-dark-blue: #010123;
   --color-background: #ffffff;
-  --color-foreground: #171717;
+  --color-foreground: #09090b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-background: #09090b;
+    --color-foreground: #fafafa;
+  }
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
 }

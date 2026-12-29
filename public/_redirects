@@ -2,8 +2,6 @@
 # Format: <source> <destination> [code]
 # Docs: https://developers.cloudflare.com/pages/configuration/redirects/
 
-# Example 301 Permanent Redirect
-# /old-route/    /new-route/    301
-
-# Example 302 Temporary Redirect
-# /external-link https://example.com 302
+# Legacy freecodecamp.elbaneh.com redirects (enable or customize as paths migrate)
+# /legacy-project/    /freecodecamp/legacy-project/    301
+# /responsive-web-design/    /freecodecamp/    301
