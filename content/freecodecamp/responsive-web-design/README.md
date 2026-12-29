@@ -15,6 +15,7 @@ All standalone builds live under `public/freecodecamp/responsive-web-design/`.
 
 ## Section 1
 
+- [Cat Photo App](/freecodecamp/responsive-web-design/section-1/cat-photo-app.html) ([Lesson](https://www.freecodecamp.org/learn/2022/responsive-web-design/learn-html-by-building-a-cat-photo-app))
 - [Cafe Menu](/freecodecamp/responsive-web-design/section-1/cafe-menu/) ([Lesson](https://www.freecodecamp.org/learn/2022/responsive-web-design/learn-basic-css-by-building-a-cafe-menu))
 - [Set of Colored Markers](/freecodecamp/responsive-web-design/section-1/learn-css-colors-by-building-a-set-of-colored-markers/) ([Lesson](https://www.freecodecamp.org/learn/2022/responsive-web-design/learn-css-colors-by-building-a-set-of-colored-markers))
 - [Registration Form](/freecodecamp/responsive-web-design/section-1/learn-html-forms-by-building-a-registration-form/) ([Lesson](https://www.freecodecamp.org/learn/2022/responsive-web-design/learn-html-forms-by-building-a-registration-form))
@@ -46,5 +47,3 @@ All standalone builds live under `public/freecodecamp/responsive-web-design/`.
 - [Ferris Wheel (CSS Animation)](/freecodecamp/responsive-web-design/section-5/learn-css-animation-by-building-a-ferris-wheel/) ([Lesson](https://www.freecodecamp.org/learn/2022/responsive-web-design/learn-css-animation-by-building-a-ferris-wheel))
 - [Penguin (CSS Transforms)](/freecodecamp/responsive-web-design/section-5/learn-css-transforms-by-building-a-penguin/) ([Lesson](https://www.freecodecamp.org/learn/2022/responsive-web-design/learn-css-transforms-by-building-a-penguin))
 - [Personal Portfolio Webpage Project](/freecodecamp/responsive-web-design/section-5/build-a-personal-portfolio-webpage-project/)
-
-> Note: The original README listed a Cat Photo App entry, though no matching folder was included in the migrated archive.
