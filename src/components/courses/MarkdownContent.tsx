@@ -1,11 +1,23 @@
 // --- React ---
 import React from 'react';
 
+// --- Next / Framework ---
+import Link from 'next/link';
+
 // --- Components ---
 import { CodeModal } from '@/components/courses/CodeModal';
 
+// --- Lib ---
+import {
+  buildPreviewUrl,
+  isLocalCodeFileUrl,
+  isLocalStaticAppUrl,
+  type PreviewContext,
+} from '@/lib/preview';
+
 interface MarkdownContentProps {
   content: string;
+  courseContext?: PreviewContext;
 }
 
 type BlockNode =
@@ -114,7 +126,11 @@ function parseBlocks(markdown: string): BlockNode[] {
 const INLINE_TOKEN_REGEX =
   /(`[^`]+`|\*\*[^*]+\*\*|\*[^*]+\*|\[[^\]]+\]\([^)]+\))/g;
 
-function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
+function renderInline(
+  text: string,
+  keyPrefix: string,
+  courseContext?: PreviewContext
+): React.ReactNode[] {
   const parts = text.split(INLINE_TOKEN_REGEX);
   return parts.map((part, idx) => {
     const key = `${keyPrefix}-${idx}`;
@@ -149,13 +165,27 @@ function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
     if (linkMatch) {
       const [, label, href] = linkMatch;
       const isExternal = /^https?:\/\//.test(href);
-      const isLocalCodeFile = !isExternal && href.startsWith('/') && /\.(go|js)$/.test(href);
 
-      if (isLocalCodeFile) {
+      if (!isExternal && isLocalCodeFileUrl(href)) {
         return (
           <CodeModal key={key} href={href}>
-            {renderInline(label, `${key}-label`)}
+            {renderInline(label, `${key}-label`, courseContext)}
           </CodeModal>
+        );
+      }
+
+      if (!isExternal && isLocalStaticAppUrl(href)) {
+        const previewHref = buildPreviewUrl(href, {
+          title: label.replace(/`/g, ''),
+          context: courseContext,
+        });
+        return (
+          <Link
+            key={key}
+            href={previewHref}
+            className="font-medium text-blue-600 underline underline-offset-4 hover:text-blue-500 dark:text-blue-400 dark:hover:text-blue-300">
+            {renderInline(label, `${key}-label`, courseContext)}
+          </Link>
         );
       }
 
@@ -166,7 +196,7 @@ function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
           target={isExternal ? '_blank' : undefined}
           rel={isExternal ? 'noopener noreferrer' : undefined}
           className="font-medium text-blue-600 underline underline-offset-4 hover:text-blue-500 dark:text-blue-400 dark:hover:text-blue-300">
-          {renderInline(label, `${key}-label`)}
+          {renderInline(label, `${key}-label`, courseContext)}
         </a>
       );
     }
@@ -178,7 +208,10 @@ function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
 /**
  * Lightweight build-time Markdown renderer for course notes and code snippets.
  */
-export function MarkdownContent({ content }: MarkdownContentProps): React.JSX.Element {
+export function MarkdownContent({
+  content,
+  courseContext,
+}: MarkdownContentProps): React.JSX.Element {
   const blocks = parseBlocks(content);
 
   return (
@@ -193,7 +226,7 @@ export function MarkdownContent({ content }: MarkdownContentProps): React.JSX.El
                 <h1
                   key={key}
                   className="pt-4 text-3xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
-                  {renderInline(block.text, key)}
+                  {renderInline(block.text, key, courseContext)}
                 </h1>
               );
             }
@@ -202,7 +235,7 @@ export function MarkdownContent({ content }: MarkdownContentProps): React.JSX.El
                 <h2
                   key={key}
                   className="border-b border-zinc-200 pb-2 pt-4 text-2xl font-semibold tracking-tight text-zinc-950 dark:border-zinc-800 dark:text-zinc-50">
-                  {renderInline(block.text, key)}
+                  {renderInline(block.text, key, courseContext)}
                 </h2>
               );
             }
@@ -211,7 +244,7 @@ export function MarkdownContent({ content }: MarkdownContentProps): React.JSX.El
                 <h3
                   key={key}
                   className="pt-3 text-xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
-                  {renderInline(block.text, key)}
+                  {renderInline(block.text, key, courseContext)}
                 </h3>
               );
             }
@@ -219,13 +252,13 @@ export function MarkdownContent({ content }: MarkdownContentProps): React.JSX.El
               <h4
                 key={key}
                 className="pt-2 text-lg font-semibold text-zinc-950 dark:text-zinc-50">
-                {renderInline(block.text, key)}
+                {renderInline(block.text, key, courseContext)}
               </h4>
             );
           }
 
           case 'paragraph':
-            return <p key={key}>{renderInline(block.text, key)}</p>;
+            return <p key={key}>{renderInline(block.text, key, courseContext)}</p>;
 
           case 'code':
             return (
@@ -248,7 +281,7 @@ export function MarkdownContent({ content }: MarkdownContentProps): React.JSX.El
               <ul key={key} className="list-disc space-y-2 pl-6">
                 {block.items.map((item, itemIdx) => (
                   <li key={`${key}-item-${itemIdx}`}>
-                    {renderInline(item, `${key}-item-${itemIdx}`)}
+                    {renderInline(item, `${key}-item-${itemIdx}`, courseContext)}
                   </li>
                 ))}
               </ul>
@@ -259,7 +292,7 @@ export function MarkdownContent({ content }: MarkdownContentProps): React.JSX.El
               <ol key={key} className="list-decimal space-y-2 pl-6">
                 {block.items.map((item, itemIdx) => (
                   <li key={`${key}-item-${itemIdx}`}>
-                    {renderInline(item, `${key}-item-${itemIdx}`)}
+                    {renderInline(item, `${key}-item-${itemIdx}`, courseContext)}
                   </li>
                 ))}
               </ol>
@@ -270,7 +303,7 @@ export function MarkdownContent({ content }: MarkdownContentProps): React.JSX.El
               <blockquote
                 key={key}
                 className="border-l-2 border-zinc-300 pl-4 italic text-zinc-600 dark:border-zinc-700 dark:text-zinc-400">
-                {renderInline(block.text, key)}
+                {renderInline(block.text, key, courseContext)}
               </blockquote>
             );
 

@@ -12,6 +12,7 @@ import { MetadataBar } from '@/components/courses/MetadataBar';
 
 // --- Lib ---
 import { getAllCourseParams, getCourse, getPlatformBySlug } from '@/lib/courses';
+import { buildPreviewUrl, isLocalStaticAppUrl, type PreviewContext } from '@/lib/preview';
 
 // --- Utils ---
 import { generateMetadata as buildMetadata } from '@/utils/metadata';
@@ -55,6 +56,15 @@ export default async function CourseDetailPage({
   }
 
   const hasActions = Boolean(course.appUrl || course.certificateUrl);
+  const courseContext: PreviewContext = {
+    platformSlug: platform.slug,
+    platformTitle: platform.title,
+    courseSlug: course.slug,
+    courseTitle: course.title,
+  };
+  const resolvedAppUrl = isLocalStaticAppUrl(course.appUrl)
+    ? buildPreviewUrl(course.appUrl, { context: courseContext })
+    : course.appUrl;
 
   return (
     <article className="mx-auto max-w-3xl space-y-8">
@@ -83,15 +93,22 @@ export default async function CourseDetailPage({
 
         {hasActions && (
           <div className="flex flex-wrap gap-3">
-            {course.appUrl && (
-              <a
-                href={course.appUrl}
-                target={isExternalUrl(course.appUrl) ? '_blank' : undefined}
-                rel={isExternalUrl(course.appUrl) ? 'noopener noreferrer' : undefined}
-                className="inline-flex items-center rounded-lg bg-zinc-950 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200">
-                Launch App &#8599;
-              </a>
-            )}
+            {course.appUrl &&
+              (isLocalStaticAppUrl(course.appUrl) ? (
+                <Link
+                  href={resolvedAppUrl}
+                  className="inline-flex items-center rounded-lg bg-zinc-950 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200">
+                  Launch App &rarr;
+                </Link>
+              ) : (
+                <a
+                  href={course.appUrl}
+                  target={isExternalUrl(course.appUrl) ? '_blank' : undefined}
+                  rel={isExternalUrl(course.appUrl) ? 'noopener noreferrer' : undefined}
+                  className="inline-flex items-center rounded-lg bg-zinc-950 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200">
+                  Launch App &#8599;
+                </a>
+              ))}
             {course.certificateUrl && (
               <a
                 href={course.certificateUrl}
@@ -106,7 +123,7 @@ export default async function CourseDetailPage({
       </div>
 
       <section className="border-t border-zinc-200 pt-8 dark:border-zinc-800">
-        <MarkdownContent content={course.content} />
+        <MarkdownContent content={course.content} courseContext={courseContext} />
       </section>
     </article>
   );

@@ -7,6 +7,9 @@ import Link from 'next/link';
 // --- Components ---
 import { StatusBadge } from '@/components/courses/StatusBadge';
 
+// --- Lib ---
+import { buildPreviewUrl, isLocalStaticAppUrl } from '@/lib/preview';
+
 // --- Types ---
 import type { CourseMeta } from '@/lib/courses';
 
@@ -24,6 +27,17 @@ function isExternalUrl(url: string): boolean {
 export function CourseCard({ course }: CourseCardProps): React.JSX.Element {
   const courseHref = `/${course.platform}/${course.slug}/`;
   const hasActionLinks = Boolean(course.appUrl || course.certificateUrl);
+  const isLocalApp = isLocalStaticAppUrl(course.appUrl);
+  const resolvedAppUrl = isLocalApp
+    ? buildPreviewUrl(course.appUrl, {
+        context: {
+          platformSlug: course.platform,
+          platformTitle: course.platform,
+          courseSlug: course.slug,
+          courseTitle: course.title,
+        },
+      })
+    : course.appUrl;
 
   return (
     <article className="flex flex-col justify-between rounded-xl border border-zinc-200 bg-white p-5 transition-colors hover:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-950 dark:hover:border-zinc-600">
@@ -57,15 +71,22 @@ export function CourseCard({ course }: CourseCardProps): React.JSX.Element {
 
         {hasActionLinks && (
           <div className="flex items-center gap-4">
-            {course.appUrl && (
-              <a
-                href={course.appUrl}
-                target={isExternalUrl(course.appUrl) ? '_blank' : undefined}
-                rel={isExternalUrl(course.appUrl) ? 'noopener noreferrer' : undefined}
-                className="font-medium text-emerald-700 hover:underline underline-offset-4 dark:text-emerald-400">
-                App
-              </a>
-            )}
+            {course.appUrl &&
+              (isLocalApp ? (
+                <Link
+                  href={resolvedAppUrl}
+                  className="font-medium text-emerald-700 hover:underline underline-offset-4 dark:text-emerald-400">
+                  App
+                </Link>
+              ) : (
+                <a
+                  href={course.appUrl}
+                  target={isExternalUrl(course.appUrl) ? '_blank' : undefined}
+                  rel={isExternalUrl(course.appUrl) ? 'noopener noreferrer' : undefined}
+                  className="font-medium text-emerald-700 hover:underline underline-offset-4 dark:text-emerald-400">
+                  App
+                </a>
+              ))}
             {course.certificateUrl && (
               <a
                 href={course.certificateUrl}

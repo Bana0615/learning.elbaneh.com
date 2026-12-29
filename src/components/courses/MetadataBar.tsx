@@ -1,8 +1,14 @@
 // --- React ---
 import React from 'react';
 
+// --- Next / Framework ---
+import Link from 'next/link';
+
 // --- Components ---
 import { StatusBadge } from '@/components/courses/StatusBadge';
+
+// --- Lib ---
+import { buildPreviewUrl, isLocalStaticAppUrl } from '@/lib/preview';
 
 // --- Types ---
 import type { CourseMeta } from '@/lib/courses';
@@ -21,6 +27,17 @@ function isExternalUrl(url: string): boolean {
 export function MetadataBar({ course }: MetadataBarProps): React.JSX.Element {
   const certExternal = isExternalUrl(course.certificateUrl);
   const appExternal = isExternalUrl(course.appUrl);
+  const isLocalApp = isLocalStaticAppUrl(course.appUrl);
+  const resolvedAppUrl = isLocalApp
+    ? buildPreviewUrl(course.appUrl, {
+        context: {
+          platformSlug: course.platform,
+          platformTitle: course.platform,
+          courseSlug: course.slug,
+          courseTitle: course.title,
+        },
+      })
+    : course.appUrl;
 
   return (
     <div className="flex flex-wrap items-center gap-x-6 gap-y-3 rounded-xl border border-zinc-200 bg-zinc-50 px-5 py-4 text-sm dark:border-zinc-800 dark:bg-zinc-900/60">
@@ -53,15 +70,22 @@ export function MetadataBar({ course }: MetadataBarProps): React.JSX.Element {
         </a>
       )}
 
-      {course.appUrl && (
-        <a
-          href={course.appUrl}
-          target={appExternal ? '_blank' : undefined}
-          rel={appExternal ? 'noopener noreferrer' : undefined}
-          className="font-medium text-emerald-700 underline underline-offset-4 hover:text-emerald-600 dark:text-emerald-400 dark:hover:text-emerald-300">
-          Open App
-        </a>
-      )}
+      {course.appUrl &&
+        (isLocalApp ? (
+          <Link
+            href={resolvedAppUrl}
+            className="font-medium text-emerald-700 underline underline-offset-4 hover:text-emerald-600 dark:text-emerald-400 dark:hover:text-emerald-300">
+            Open App
+          </Link>
+        ) : (
+          <a
+            href={course.appUrl}
+            target={appExternal ? '_blank' : undefined}
+            rel={appExternal ? 'noopener noreferrer' : undefined}
+            className="font-medium text-emerald-700 underline underline-offset-4 hover:text-emerald-600 dark:text-emerald-400 dark:hover:text-emerald-300">
+            Open App
+          </a>
+        ))}
     </div>
   );
 }
