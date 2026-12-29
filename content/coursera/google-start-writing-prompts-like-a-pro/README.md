@@ -66,3 +66,13 @@ Modalities are input formats like text, images, or audio. Multimodal prompting c
 - **Still use TCREI:** Be explicit about how each modality should be used, call out constraints (e.g., ignore packaged goods in the photo), and double-check the output closely.
 - **Check tool support:** Not every tool accepts audio, images, or every file type.
 - **Watch the limits:** Models can still struggle with abstract ideas, complex modality combos, and exact counting.
+
+### Responsible Prompting & AI Limitations
+
+Always keep a **human-in-the-loop** approach: verify AI outputs before using or sharing them.
+
+- **Biases and stereotypes:** Specify diverse/inclusive details up front, and call out stereotypes directly when iterating so the model corrects them.
+- **Hallucinations (false outputs):** Fact-check with search or experts, cross-reference across tools, and avoid baked-in false premises (e.g., asking why Toronto is Canada's capital can lead the model to make up an answer).
+- **Inconsistencies and figurative language:** Skip idioms like "think outside the box" and use literal phrasing, clearer context, and representative references.
+- **Workplace checklist:** Confirm AI fits the task, get approval before using it on client or company work, check privacy/security (public vs. enterprise tools), review every output, and disclose your use of AI.
+- **Clear memory periodically:** Starting fresh protects privacy, stops old assumptions or bias from carrying over, and helps troubleshoot stuck outputs.
