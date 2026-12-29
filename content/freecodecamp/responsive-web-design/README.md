@@ -3,7 +3,7 @@ title: Responsive Web Design
 platform: freecodecamp
 status: Completed
 completedDate: ""
-totalHours: 0
+totalHours: 15
 certificateUrl: ""
 appUrl: /freecodecamp/responsive-web-design/section-5/build-a-personal-portfolio-webpage-project/
 summary: Five sections of HTML and CSS builds covering semantic markup, flexbox, grid, accessibility, animations, and five certification projects.

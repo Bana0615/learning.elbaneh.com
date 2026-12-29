@@ -3,7 +3,7 @@ title: The Golang Handbook
 platform: freecodecamp
 status: Completed
 completedDate: ""
-totalHours: 0
+totalHours: 10
 certificateUrl: ""
 appUrl: ""
 summary: Sixteen chapters of Go fundamentals covering variables, structs, interfaces, errors, loops, slices, maps, concurrency, and generics.
