@@ -1,0 +1,30 @@
+---
+title: Start Writing Prompts like a Pro
+platform: coursera
+status: In Progress
+completedDate: ""
+totalHours: 0
+certificateUrl: ""
+appUrl: ""
+summary: Google's 5-step prompting framework (task, context, references, evaluate, iterate) for getting dependable results from generative AI tools.
+---
+
+Course page: [Start Writing Prompts like a Pro on Coursera](https://www.coursera.org/learn/google-start-writing-prompts-like-a-pro)
+
+## Overview
+
+Covers a practical 5-step prompting framework that works across tools and models. If a prompt doesn't give you what you need on the first try, the focus is on evaluating the output and iterating until it does.
+
+## Learning Objectives
+
+1. Define prompting in reference to generative AI tools.
+2. Recognize and apply the prompting framework (task, context, references, evaluate, iterate) to create effective prompts.
+3. Understand the importance of evaluating outputs and refining prompts as key to receiving the outputs you want.
+4. Identify multimodal prompting strategies.
+5. Understand the importance of maintaining a human-in-the-loop approach to prompting generative AI.
+6. Understand the ethical risks when prompting generative AI, including bias, and develop a responsible prompting practice.
+7. Identify AI limitations, recognize when they can occur, and apply strategies to mitigate them.
+
+## Notes
+
+Add module takeaways and prompt examples here as you work through the course.
