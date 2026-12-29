@@ -44,6 +44,15 @@ Mnemonic: **T**houghtfully **C**reate **R**eally **E**xcellent **I**nputs.
 - **XML-style tags:** Wrap complex or multiple references (e.g., `<example01>...</example01>`) so boundaries are unmistakable.
 - **Markdown tags:** Use symbols like `**bold**` or `_italic_` to preserve formatting in plain-text prompts.
 
+### Four Iteration Methods
+
+Iterate in the same chat so the model keeps earlier context and builds on it:
+
+1. **Revisit the framework:** Check if you missed a clear task, persona, format, context, or references.
+2. **Break it into shorter prompts:** Split one big request into a sequence of smaller steps.
+3. **Tweak phrasing or switch to an analogous task:** Say what you mean a different way, or reframe the angle (e.g., ask from a customer's perspective).
+4. **Introduce constraints:** Add limits (audience, length, format, budget, or category) to narrow broad answers into specific ones.
+
 ### Iteration Tips
 
 - Start by brainstorming if you aren't sure where to go yet.
