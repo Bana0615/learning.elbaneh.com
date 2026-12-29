@@ -58,3 +58,11 @@ Iterate in the same chat so the model keeps earlier context and builds on it:
 - Start by brainstorming if you aren't sure where to go yet.
 - Make the task more specific and add 3-4 sentences of extra context when outputs feel generic.
 - Ask the tool to expand on a single step, suggest an organizer format (like a spreadsheet), or say "Do you have questions for me?" to surface missing details.
+
+### Multimodal Prompting
+
+Modalities are input formats like text, images, or audio. Multimodal prompting combines two or more in the same prompt (for example, turning a photo of fridge ingredients into recipes, or using brand logos plus text to draft an event visual).
+
+- **Still use TCREI:** Be explicit about how each modality should be used, call out constraints (e.g., ignore packaged goods in the photo), and double-check the output closely.
+- **Check tool support:** Not every tool accepts audio, images, or every file type.
+- **Watch the limits:** Models can still struggle with abstract ideas, complex modality combos, and exact counting.
