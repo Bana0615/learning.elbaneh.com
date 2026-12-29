@@ -48,12 +48,7 @@ export function generateMetadata({
     ...(robots && { robots }),
     manifest: '/manifest.json',
     icons: {
-      icon: [
-        { url: '/icon.svg', type: 'image/svg+xml' },
-        { url: '/favicon-96x96.png', type: 'image/png', sizes: '96x96' },
-        { url: '/icon.png', type: 'image/png' },
-      ],
-      apple: '/apple-icon.png',
+      icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
     },
     appleWebApp: {
       title: siteConfig.name,
