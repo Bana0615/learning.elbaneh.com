@@ -27,4 +27,10 @@ Covers a practical 5-step prompting framework that works across tools and models
 
 ## Notes
 
-Add module takeaways and prompt examples here as you work through the course.
+### 5-Step Prompting Framework
+
+1. **Task:** State clearly what you want the model to do, including any persona or output format.
+2. **Context:** Give enough background so the response fits your actual situation and constraints.
+3. **References:** Include examples, snippets, or sample outputs to anchor style and accuracy.
+4. **Evaluate:** Review the response carefully for accuracy, gaps, tone, and bias before using it.
+5. **Iterate:** Refine the prompt based on what fell short and repeat until the output works.
