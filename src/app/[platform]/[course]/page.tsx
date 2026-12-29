@@ -89,7 +89,7 @@ export default async function CourseDetailPage({
                 target={isExternalUrl(course.appUrl) ? '_blank' : undefined}
                 rel={isExternalUrl(course.appUrl) ? 'noopener noreferrer' : undefined}
                 className="inline-flex items-center rounded-lg bg-zinc-950 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200">
-                Launch App &nearr;
+                Launch App &#8599;
               </a>
             )}
             {course.certificateUrl && (
@@ -98,7 +98,7 @@ export default async function CourseDetailPage({
                 target={isExternalUrl(course.certificateUrl) ? '_blank' : undefined}
                 rel={isExternalUrl(course.certificateUrl) ? 'noopener noreferrer' : undefined}
                 className="inline-flex items-center rounded-lg border border-zinc-300 px-4 py-2 text-sm font-medium text-zinc-900 transition-colors hover:border-zinc-500 dark:border-zinc-700 dark:text-zinc-100 dark:hover:border-zinc-500">
-                View Certificate &nearr;
+                View Certificate &#8599;
               </a>
             )}
           </div>

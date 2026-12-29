@@ -41,7 +41,7 @@ export function Header(): React.JSX.Element {
             target="_blank"
             rel="noopener noreferrer"
             className="font-medium text-zinc-900 transition-colors hover:text-blue-600 dark:text-zinc-100 dark:hover:text-blue-400">
-            elbaneh.com &nearr;
+            elbaneh.com &#8599;
           </a>
         </nav>
       </div>
