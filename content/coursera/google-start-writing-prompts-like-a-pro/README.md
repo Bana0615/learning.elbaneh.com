@@ -27,10 +27,18 @@ Covers a practical 5-step prompting framework that works across tools and models
 
 ## Notes
 
-### 5-Step Prompting Framework
+### 5-Step Prompting Framework (TCREI)
+
+Mnemonic: **T**houghtfully **C**reate **R**eally **E**xcellent **I**nputs.
 
 1. **Task:** State clearly what you want the model to do, including any persona or output format.
 2. **Context:** Give enough background so the response fits your actual situation and constraints.
 3. **References:** Include examples, snippets, or sample outputs to anchor style and accuracy.
 4. **Evaluate:** Review the response carefully for accuracy, gaps, tone, and bias before using it.
 5. **Iterate:** Refine the prompt based on what fell short and repeat until the output works.
+
+### Iteration Tips
+
+- Start by brainstorming if you aren't sure where to go yet.
+- Make the task more specific and add 3-4 sentences of extra context when outputs feel generic.
+- Ask the tool to expand on a single step, suggest an organizer format (like a spreadsheet), or say "Do you have questions for me?" to surface missing details.
