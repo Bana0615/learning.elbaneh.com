@@ -1,6 +1,9 @@
 // --- React ---
 import React from 'react';
 
+// --- Components ---
+import { CodeModal } from '@/components/courses/CodeModal';
+
 interface MarkdownContentProps {
   content: string;
 }
@@ -146,6 +149,16 @@ function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
     if (linkMatch) {
       const [, label, href] = linkMatch;
       const isExternal = /^https?:\/\//.test(href);
+      const isLocalCodeFile = !isExternal && href.startsWith('/') && /\.(go|js)$/.test(href);
+
+      if (isLocalCodeFile) {
+        return (
+          <CodeModal key={key} href={href}>
+            {renderInline(label, `${key}-label`)}
+          </CodeModal>
+        );
+      }
+
       return (
         <a
           key={key}
