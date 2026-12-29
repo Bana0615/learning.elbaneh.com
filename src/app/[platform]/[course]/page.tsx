@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 // --- Components ---
+import { CourseTabs } from '@/components/courses/CourseTabs';
 import { MarkdownContent } from '@/components/courses/MarkdownContent';
 import { MetadataBar } from '@/components/courses/MetadataBar';
 
@@ -123,7 +124,28 @@ export default async function CourseDetailPage({
       </div>
 
       <section className="border-t border-zinc-200 pt-8 dark:border-zinc-800">
-        <MarkdownContent content={course.content} courseContext={courseContext} />
+        {course.modules.length > 0 ? (
+          <CourseTabs
+            overviewContent={
+              <MarkdownContent content={course.content} courseContext={courseContext} />
+            }
+            modules={course.modules.map((mod) => ({
+              meta: {
+                slug: mod.slug,
+                moduleNumber: mod.moduleNumber,
+                title: mod.title,
+                status: mod.status,
+                completedDate: mod.completedDate,
+                totalMinutes: mod.totalMinutes,
+                certificateUrl: mod.certificateUrl,
+                courseUrl: mod.courseUrl,
+              },
+              content: <MarkdownContent content={mod.content} courseContext={courseContext} />,
+            }))}
+          />
+        ) : (
+          <MarkdownContent content={course.content} courseContext={courseContext} />
+        )}
       </section>
     </article>
   );

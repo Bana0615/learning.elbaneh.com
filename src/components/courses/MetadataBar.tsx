@@ -8,6 +8,7 @@ import Link from 'next/link';
 import { StatusBadge } from '@/components/courses/StatusBadge';
 
 // --- Lib ---
+import { formatDuration } from '@/lib/format';
 import { buildPreviewUrl, isLocalStaticAppUrl } from '@/lib/preview';
 
 // --- Types ---
@@ -56,8 +57,10 @@ export function MetadataBar({ course }: MetadataBarProps): React.JSX.Element {
       )}
 
       <div className="flex items-center gap-2">
-        <span className="text-zinc-500 dark:text-zinc-400">Hours</span>
-        <span className="font-mono text-zinc-900 dark:text-zinc-100">{course.totalHours}h</span>
+        <span className="text-zinc-500 dark:text-zinc-400">Time</span>
+        <span className="font-mono text-zinc-900 dark:text-zinc-100">
+          {formatDuration(course.totalMinutes)}
+        </span>
       </div>
 
       {course.certificateUrl && (

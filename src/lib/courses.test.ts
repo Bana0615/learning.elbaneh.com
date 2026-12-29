@@ -153,6 +153,7 @@ describe('courses loader', () => {
         inProgressCourses: 1,
         plannedCourses: 0,
         totalHours: 20,
+        totalMinutes: 1200,
       },
     ]);
 
@@ -160,5 +161,51 @@ describe('courses loader', () => {
       { platform: 'coursera', course: 'agile-pm' },
       { platform: 'coursera', course: 'cloud-security' },
     ]);
+  });
+
+  it('loads course modules and sums their durations when parent has no explicit time', () => {
+    writeFixtureFile(
+      tempDir,
+      'coursera/google-prompting-essentials/README.md',
+      [
+        '---',
+        'title: Google Prompting Essentials',
+        'platform: coursera',
+        'status: In Progress',
+        'totalHours: 0',
+        'summary: Four-module prompting specialization.',
+        '---',
+        '',
+        'Course overview.',
+      ].join('\n')
+    );
+
+    writeFixtureFile(
+      tempDir,
+      'coursera/google-prompting-essentials/modules/01-module-one.md',
+      [
+        '---',
+        'title: Start Writing Prompts like a Pro',
+        'moduleNumber: 1',
+        'status: Completed',
+        'completedDate: "2026-12-29"',
+        'totalMinutes: 74',
+        '---',
+        '',
+        'Module 1 notes.',
+      ].join('\n')
+    );
+
+    const course = getCourse('coursera', 'google-prompting-essentials', tempDir);
+    expect(course?.moduleCount).toBe(1);
+    expect(course?.totalMinutes).toBe(74);
+    expect(course?.modules[0]).toMatchObject({
+      slug: '01-module-one',
+      moduleNumber: 1,
+      title: 'Start Writing Prompts like a Pro',
+      status: 'Completed',
+      totalMinutes: 74,
+      content: 'Module 1 notes.',
+    });
   });
 });

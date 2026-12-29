@@ -19,6 +19,22 @@ export interface PlatformSummary extends PlatformMeta {
   inProgressCourses: number;
   plannedCourses: number;
   totalHours: number;
+  totalMinutes: number;
+}
+
+export interface CourseModuleMeta {
+  slug: string;
+  moduleNumber: number;
+  title: string;
+  status: CourseStatus;
+  completedDate: string;
+  totalMinutes: number;
+  certificateUrl: string;
+  courseUrl: string;
+}
+
+export interface CourseModule extends CourseModuleMeta {
+  content: string;
 }
 
 export interface CourseMeta {
@@ -28,13 +44,16 @@ export interface CourseMeta {
   status: CourseStatus;
   completedDate: string;
   totalHours: number;
+  totalMinutes: number;
   certificateUrl: string;
   appUrl: string;
   summary: string;
+  moduleCount: number;
 }
 
 export interface Course extends CourseMeta {
   content: string;
+  modules: CourseModule[];
 }
 
 export interface ParsedFrontmatter {
@@ -118,6 +137,49 @@ function readPlatformMeta(platformDir: string, fallbackSlug: string): PlatformMe
   return { title, slug, description };
 }
 
+function readCourseModules(courseDir: string): CourseModule[] {
+  const modulesDir = path.join(courseDir, 'modules');
+  if (!fs.existsSync(modulesDir)) {
+    return [];
+  }
+
+  const entries = fs.readdirSync(modulesDir, { withFileTypes: true });
+  const modules: CourseModule[] = [];
+
+  for (const entry of entries) {
+    if (!entry.isFile() || !entry.name.endsWith('.md')) {
+      continue;
+    }
+
+    const filePath = path.join(modulesDir, entry.name);
+    const raw = fs.readFileSync(filePath, 'utf8');
+    const { data, content } = parseFrontmatter(raw);
+    const slug = entry.name.replace(/\.md$/i, '');
+    const explicitMinutes = asNumber(data.totalMinutes, 0);
+    const explicitHours = asNumber(data.totalHours, 0);
+    const totalMinutes = explicitMinutes > 0 ? Math.round(explicitMinutes) : Math.round(explicitHours * 60);
+
+    modules.push({
+      slug,
+      moduleNumber: asNumber(data.moduleNumber, modules.length + 1),
+      title: asString(data.title, slug),
+      status: asCourseStatus(data.status),
+      completedDate: asString(data.completedDate),
+      totalMinutes,
+      certificateUrl: asString(data.certificateUrl),
+      courseUrl: asString(data.courseUrl),
+      content,
+    });
+  }
+
+  return modules.sort((a, b) => {
+    if (a.moduleNumber !== b.moduleNumber) {
+      return a.moduleNumber - b.moduleNumber;
+    }
+    return a.slug.localeCompare(b.slug);
+  });
+}
+
 function readCourseFile(
   platformSlug: string,
   courseSlug: string,
@@ -130,6 +192,22 @@ function readCourseFile(
 
   const raw = fs.readFileSync(readmePath, 'utf8');
   const { data, content } = parseFrontmatter(raw);
+  const modules = readCourseModules(courseDir);
+
+  const rawMinutes = asNumber(data.totalMinutes, 0);
+  const rawHours = asNumber(data.totalHours, 0);
+  const moduleMinutesTotal = modules.reduce((sum, mod) => sum + mod.totalMinutes, 0);
+
+  let totalMinutes = 0;
+  if (rawMinutes > 0) {
+    totalMinutes = Math.round(rawMinutes);
+  } else if (rawHours > 0) {
+    totalMinutes = Math.round(rawHours * 60);
+  } else if (moduleMinutesTotal > 0) {
+    totalMinutes = moduleMinutesTotal;
+  }
+
+  const totalHours = totalMinutes > 0 ? totalMinutes / 60 : 0;
 
   return {
     title: asString(data.title, courseSlug),
@@ -137,11 +215,14 @@ function readCourseFile(
     platform: asString(data.platform, platformSlug),
     status: asCourseStatus(data.status),
     completedDate: asString(data.completedDate),
-    totalHours: asNumber(data.totalHours, 0),
+    totalHours,
+    totalMinutes,
     certificateUrl: asString(data.certificateUrl),
     appUrl: asString(data.appUrl),
     summary: asString(data.summary),
+    moduleCount: modules.length,
     content,
+    modules,
   };
 }
 
@@ -243,7 +324,8 @@ export function getPlatformSummaries(
     const completedCourses = courses.filter((course) => course.status === 'Completed').length;
     const inProgressCourses = courses.filter((course) => course.status === 'In Progress').length;
     const plannedCourses = courses.filter((course) => course.status === 'Planned').length;
-    const totalHours = courses.reduce((sum, course) => sum + course.totalHours, 0);
+    const totalMinutes = courses.reduce((sum, course) => sum + course.totalMinutes, 0);
+    const totalHours = totalMinutes > 0 ? totalMinutes / 60 : 0;
 
     return {
       ...platform,
@@ -252,6 +334,7 @@ export function getPlatformSummaries(
       inProgressCourses,
       plannedCourses,
       totalHours,
+      totalMinutes,
     };
   });
 }

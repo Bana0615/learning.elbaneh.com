@@ -8,6 +8,7 @@ import Link from 'next/link';
 import { StatusBadge } from '@/components/courses/StatusBadge';
 
 // --- Lib ---
+import { formatDuration } from '@/lib/format';
 import { buildPreviewUrl, isLocalStaticAppUrl } from '@/lib/preview';
 
 // --- Types ---
@@ -45,7 +46,7 @@ export function CourseCard({ course }: CourseCardProps): React.JSX.Element {
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <StatusBadge status={course.status} />
           <span className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
-            {course.totalHours}h
+            {formatDuration(course.totalMinutes)}
           </span>
         </div>
 

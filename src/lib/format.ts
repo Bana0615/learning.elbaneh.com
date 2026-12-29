@@ -1,0 +1,20 @@
+/**
+ * Formats a duration in minutes as human-readable hours and minutes (e.g., "1h 14m", "15h", "45m").
+ */
+export function formatDuration(totalMinutes: number): string {
+  const safeMinutes = Math.max(0, Math.round(totalMinutes));
+  if (safeMinutes === 0) {
+    return '0h';
+  }
+
+  const hours = Math.floor(safeMinutes / 60);
+  const minutes = safeMinutes % 60;
+
+  if (hours === 0) {
+    return `${minutes}m`;
+  }
+  if (minutes === 0) {
+    return `${hours}h`;
+  }
+  return `${hours}h ${minutes}m`;
+}

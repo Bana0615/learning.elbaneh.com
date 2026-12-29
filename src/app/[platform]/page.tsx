@@ -11,6 +11,7 @@ import { CourseCard } from '@/components/courses/CourseCard';
 
 // --- Lib ---
 import { getAllPlatforms, getCoursesByPlatform, getPlatformBySlug } from '@/lib/courses';
+import { formatDuration } from '@/lib/format';
 
 // --- Utils ---
 import { generateMetadata as buildMetadata } from '@/utils/metadata';
@@ -50,7 +51,7 @@ export default async function PlatformPage({
 
   const courses = getCoursesByPlatform(platform.slug);
   const completedCount = courses.filter((course) => course.status === 'Completed').length;
-  const totalHours = courses.reduce((sum, course) => sum + course.totalHours, 0);
+  const totalMinutes = courses.reduce((sum, course) => sum + course.totalMinutes, 0);
 
   return (
     <div className="space-y-10">
@@ -74,7 +75,7 @@ export default async function PlatformPage({
           <span>
             {completedCount} / {courses.length} completed
           </span>
-          <span>{totalHours}h logged</span>
+          <span>{formatDuration(totalMinutes)} logged</span>
         </div>
       </div>
 

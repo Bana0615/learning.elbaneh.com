@@ -4,6 +4,9 @@ import React from 'react';
 // --- Next / Framework ---
 import Link from 'next/link';
 
+// --- Lib ---
+import { formatDuration } from '@/lib/format';
+
 // --- Types ---
 import type { PlatformSummary } from '@/lib/courses';
 
@@ -39,7 +42,8 @@ export function PlatformCard({ platform }: PlatformCardProps): React.JSX.Element
 
       <div className="mt-6 flex items-center justify-between border-t border-zinc-100 pt-4 text-xs text-zinc-500 dark:border-zinc-900 dark:text-zinc-400">
         <span className="font-mono">
-          {platform.inProgressCourses} in progress &bull; {platform.totalHours}h logged
+          {platform.inProgressCourses} in progress &bull; {formatDuration(platform.totalMinutes)}{' '}
+          logged
         </span>
         <span className="font-medium text-zinc-900 dark:text-zinc-100">Browse &rarr;</span>
       </div>

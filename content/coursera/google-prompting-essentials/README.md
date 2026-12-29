@@ -1,0 +1,21 @@
+---
+title: Google Prompting Essentials
+platform: coursera
+status: In Progress
+completedDate: ""
+totalHours: 0
+certificateUrl: ""
+appUrl: ""
+summary: Google's 4-module specialization covering the TCREI prompting framework, multimodal prompting, and responsible AI workflows.
+---
+
+## Overview
+
+A 4-module Coursera program from Google on writing clear, dependable prompts across generative AI tools. Use the tabs above to read notes, view certificates, and check time logged for each module.
+
+## Modules
+
+1. **Module 1 - Start Writing Prompts like a Pro** (Completed, 1h 14m)
+2. **Module 2** (Planned)
+3. **Module 3** (Planned)
+4. **Module 4** (Planned)

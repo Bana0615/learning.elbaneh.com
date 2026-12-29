@@ -1,12 +1,11 @@
 ---
 title: Start Writing Prompts like a Pro
-platform: coursera
-status: In Progress
-completedDate: ""
-totalHours: 0
-certificateUrl: ""
-appUrl: ""
-summary: Google's 5-step prompting framework (task, context, references, evaluate, iterate) for getting dependable results from generative AI tools.
+moduleNumber: 1
+status: Completed
+completedDate: "2026-12-29"
+totalMinutes: 74
+certificateUrl: "/certs/coursera/google-prompting-essentials/start-writing-prompts-like-a-pro.pdf"
+courseUrl: "https://www.coursera.org/learn/google-start-writing-prompts-like-a-pro"
 ---
 
 Course page: [Start Writing Prompts like a Pro on Coursera](https://www.coursera.org/learn/google-start-writing-prompts-like-a-pro)

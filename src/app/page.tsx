@@ -9,12 +9,13 @@ import { PlatformCard } from '@/components/courses/PlatformCard';
 
 // --- Lib ---
 import { getPlatformSummaries } from '@/lib/courses';
+import { formatDuration } from '@/lib/format';
 
 export default function HomePage(): React.JSX.Element {
   const platforms = getPlatformSummaries();
   const totalCourses = platforms.reduce((sum, platform) => sum + platform.totalCourses, 0);
   const completedCourses = platforms.reduce((sum, platform) => sum + platform.completedCourses, 0);
-  const totalHours = platforms.reduce((sum, platform) => sum + platform.totalHours, 0);
+  const totalMinutes = platforms.reduce((sum, platform) => sum + platform.totalMinutes, 0);
 
   return (
     <div className="space-y-12">
@@ -43,7 +44,7 @@ export default function HomePage(): React.JSX.Element {
           <span>
             {completedCourses} / {totalCourses} completed
           </span>
-          <span>{totalHours}h logged</span>
+          <span>{formatDuration(totalMinutes)} logged</span>
         </div>
       </section>
 
