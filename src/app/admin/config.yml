@@ -1,0 +1,41 @@
+backend:
+  name: github
+  repo: OneBuffaloLabs/Project-Wingman
+  branch: cms-template
+
+local_backend: true
+
+# Global fallback folder
+media_folder: 'public/uploads/general'
+public_folder: '/uploads/general'
+
+collections:
+  - name: 'content_sections'
+    label: 'Site Content'
+    files:
+      - label: 'Homepage Copy'
+        name: 'homepage'
+        file: 'content/sections/homepage.json'
+        fields:
+          - { label: 'Hero Headline', name: 'hero_headline', widget: 'string' }
+          # Specific folder for the hero image (needs to be larger)
+          - {
+              label: 'Hero Background',
+              name: 'hero_bg',
+              widget: 'image',
+              media_folder: 'public/uploads/hero',
+              public_folder: '/uploads/hero',
+            }
+
+  - name: 'projects'
+    label: 'Projects'
+    folder: 'content/projects'
+    create: true
+    slug: '{{slug}}'
+    format: 'json'
+    media_folder: '/public/uploads/projects'
+    public_folder: '/uploads/projects'
+    fields:
+      - { label: 'Project Title', name: 'title', widget: 'string' }
+      - { label: 'Before Image', name: 'before_image', widget: 'image' }
+      - { label: 'After Image', name: 'after_image', widget: 'image' }

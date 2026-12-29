@@ -1,0 +1,60 @@
+name: Optimize Uploaded Images
+
+on:
+  push:
+    branches:
+      - cms-template
+    paths:
+      - 'public/uploads/**/*.jpg'
+      - 'public/uploads/**/*.jpeg'
+      - 'public/uploads/**/*.png'
+      - 'public/uploads/**/*.JPG'
+      - 'public/uploads/**/*.JPEG'
+      - 'public/uploads/**/*.PNG'
+
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Install ImageMagick
+        run: sudo apt-get update && sudo apt-get install -y imagemagick
+
+      - name: Resize Images by Directory
+        run: |
+          # 1. Resize Project images (Max 500x500)
+          if [ -d "public/uploads/projects" ]; then
+            find public/uploads/projects -type f \( -iname \*.jpg -o -iname \*.jpeg -o -iname \*.png \) -exec mogrify -resize '500x500>' {} + || true
+          fi
+
+          # 2. Resize Hero images (Max 1920x1080)
+          if [ -d "public/uploads/hero" ]; then
+            find public/uploads/hero -type f \( -iname \*.jpg -o -iname \*.jpeg -o -iname \*.png \) -exec mogrify -resize '1920x1080>' {} + || true
+          fi
+
+          # 3. Resize General uploads (Max 800x800 fallback)
+          if [ -d "public/uploads/general" ]; then
+            find public/uploads/general -type f \( -iname \*.jpg -o -iname \*.jpeg -o -iname \*.png \) -exec mogrify -resize '800x800>' {} + || true
+          fi
+
+      - name: Compress with TinyPNG
+        env:
+          TINYPNG_API_KEY: ${{ secrets.TINYPNG_API_KEY }}
+        run: |
+          # Use 'find' to recursively grab all images in any uploads subfolder
+          find public/uploads -type f \( -iname \*.jpg -o -iname \*.jpeg -o -iname \*.png \) | while read img; do
+            echo "Compressing $img..."
+            curl -s -u api:$TINYPNG_API_KEY --data-binary @"$img" -i https://api.tinify.com/shrink | grep -i location | awk '{print $2}' | tr -d '\r' | xargs -I {} curl -s {} -o "$img"
+          done
+
+      - name: Commit Optimized Images
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: 'chore: auto-resize and compress images by directory via TinyPNG'
+          file_pattern: 'public/uploads/*'
