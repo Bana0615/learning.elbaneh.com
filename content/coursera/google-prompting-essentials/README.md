@@ -16,6 +16,6 @@ A 4-module Coursera program from Google on writing clear, dependable prompts acr
 ## Modules
 
 1. **Module 1 - Start Writing Prompts like a Pro** (Completed, 1h 14m)
-2. **Module 2** (Planned)
+2. **Module 2 - Design Prompts for Everyday Work Tasks** (In Progress, 12m)
 3. **Module 3** (Planned)
 4. **Module 4** (Planned)
