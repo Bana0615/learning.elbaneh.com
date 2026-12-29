@@ -58,6 +58,7 @@ export function AppViewer(): React.JSX.Element {
   }
 
   const appTitle = customTitle?.trim() || getFallbackTitle(rawSrc);
+  const resolvedSrc = rawSrc.endsWith('/') ? `${rawSrc}index.html` : rawSrc;
   const hasCourseLink = Boolean(platformSlug && courseSlug);
   const backHref = hasCourseLink ? `/${platformSlug}/${courseSlug}/` : '/';
 
@@ -122,7 +123,7 @@ export function AppViewer(): React.JSX.Element {
           </div>
 
           <a
-            href={rawSrc}
+            href={resolvedSrc}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center rounded-lg border border-zinc-300 px-3 py-1.5 text-xs font-medium text-zinc-900 transition-colors hover:border-zinc-500 dark:border-zinc-700 dark:text-zinc-100 dark:hover:border-zinc-500">
@@ -141,7 +142,7 @@ export function AppViewer(): React.JSX.Element {
 
       <div className="flex justify-center rounded-xl border border-zinc-200 bg-zinc-100 p-2 sm:p-4 dark:border-zinc-800 dark:bg-zinc-900/60">
         <iframe
-          src={rawSrc}
+          src={resolvedSrc}
           title={appTitle}
           className={`h-[75vh] min-h-[520px] rounded-lg border border-zinc-200 bg-white shadow-sm transition-all dark:border-zinc-800 ${
             viewport === 'mobile' ? 'w-[390px] max-w-full' : 'w-full'
