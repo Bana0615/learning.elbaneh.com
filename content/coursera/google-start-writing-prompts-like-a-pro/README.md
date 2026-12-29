@@ -31,11 +31,18 @@ Covers a practical 5-step prompting framework that works across tools and models
 
 Mnemonic: **T**houghtfully **C**reate **R**eally **E**xcellent **I**nputs.
 
-1. **Task:** State clearly what you want the model to do, including any persona or output format.
-2. **Context:** Give enough background so the response fits your actual situation and constraints.
-3. **References:** Include examples, snippets, or sample outputs to anchor style and accuracy.
-4. **Evaluate:** Review the response carefully for accuracy, gaps, tone, and bias before using it.
-5. **Iterate:** Refine the prompt based on what fell short and repeat until the output works.
+1. **Task:** State clearly what you want the model to do, plus a **persona** (role/audience perspective) and an **output format** (list, table, paragraphs).
+2. **Context:** Give background details like goals, why the task matters, and what you have already tried. Context is often the longest part of a prompt.
+3. **References:** Include 2-5 labeled examples (text, images, or audio) to anchor style and accuracy.
+4. **Evaluate:** Check the output for accuracy, bias, relevance, and consistency before using it. Running the same prompt twice can give different results.
+5. **Iterate:** **ABI** (Always Be Iterating). Refine and clarify the prompt until the output hits the mark.
+
+### Structuring References
+
+- **Transitional phrases:** Signal where material starts (e.g., "Refer to these materials," or "Use the following examples").
+- **Headings:** Label distinct examples or sections clearly.
+- **XML-style tags:** Wrap complex or multiple references (e.g., `<example01>...</example01>`) so boundaries are unmistakable.
+- **Markdown tags:** Use symbols like `**bold**` or `_italic_` to preserve formatting in plain-text prompts.
 
 ### Iteration Tips
 
