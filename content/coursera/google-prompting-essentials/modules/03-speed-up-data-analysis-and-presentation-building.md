@@ -1,9 +1,9 @@
 ---
 title: Speed Up Data Analysis and Presentation Building
 moduleNumber: 3
-status: In Progress
-completedDate: ""
-totalMinutes: 30
+status: Completed
+completedDate: "2026-12-31"
+totalMinutes: 80
 certificateUrl: ""
 courseUrl: "https://www.coursera.org/learn/google-speed-up-data-analysis-and-presentation-building"
 ---
@@ -49,3 +49,24 @@ Treat gen AI as a personal translator for dense or unfamiliar material (and doub
 
 - **Ask for chart options first:** Describe your dataset columns in plain language and ask which chart types best show the relationship you care about (plus why each one fits).
 - **Use sample charts as references:** Upload a chart whose layout you like, first ask the model to describe what relationships it highlights, then give your own columns and ask how to adapt that chart style in Google Sheets.
+
+### Building Presentations & Slide Visuals
+
+- **Structure the story first:** Give your role and raw findings, then ask for a slide-by-slide outline listing each slide's topic, key talking points, and suggested visual (including an intro and call to action).
+- **Be vivid with image prompts:** Specify size, color, position, setting, and style (photo, vector, sketch, watercolor) so generated visuals fit the deck.
+- **Inspect & disclose AI images:** Check generated images carefully for awkward mistakes (like floating or unplugged cords) and add a disclosure whenever you use AI-generated visuals in your work.
+- **Draft & tailor speaker notes:** Upload a slide (in a long-context tool like Google AI Studio) to generate multiple options for engaging speaker notes, then iterate for specific audiences (e.g., adjusting tone and priorities for a director or exec).
+- **Practice with audio feedback:** Upload a recording of yourself presenting, state the tone you're aiming for (like confident and authoritative), and ask for specific notes on pacing and delivery. Save the prompt thread so you can keep practicing.
+- **When to use chain-of-thought reasoning:** Language models struggle with problems that need quiet, multi-step thinking before answering (like writing math out on scratch paper). Having the model write its reasoning out step by step fixes a lot of those mistakes.
+
+### Sampling Parameters (Fine-Tuning Outputs)
+
+Controls available in tools like Google AI Studio that shape how the model picks the next word:
+
+- **Temperature (creativity dial):** Lower (0.1-0.4) gives predictable, factual answers. Higher (0.8-1.0) produces more creative, varied outputs.
+- **Top-k (fixed pool):** Limits choices to the top *k* most likely words (e.g., `top-k = 10`).
+- **Top-p (dynamic pool):** Adjusts the candidate list based on probability mass (e.g., `top-p = 0.9` or `0.95`). Usually preferred over top-k—leave top-k at default when adjusting top-p.
+- **Quick recipes:**
+  - *Focused analysis* (summaries, data insights, code, docs): Low temperature (0.1-0.4), defaults for top-k/top-p.
+  - *Creative brainstorming* (ideas, stories, marketing copy): High temperature (0.8-1.0), high top-p (around 0.95).
+- Higher settings increase the risk of hallucinations, so always fact-check creative outputs.
