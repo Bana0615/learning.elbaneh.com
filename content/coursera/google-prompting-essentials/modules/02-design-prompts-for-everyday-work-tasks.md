@@ -3,7 +3,7 @@ title: Design Prompts for Everyday Work Tasks
 moduleNumber: 2
 status: In Progress
 completedDate: ""
-totalMinutes: 12
+totalMinutes: 37
 certificateUrl: ""
 courseUrl: "https://www.coursera.org/learn/google-design-prompts-for-everyday-work-tasks"
 ---
@@ -34,3 +34,15 @@ Gen AI uses **contextual understanding** (audience, linguistic cues, user prefer
 - **Add language constraints:** Call out what to avoid (e.g., "skip jargon unfamiliar readers won't know").
 - **Include tone references:** Drop in a writing sample or describe a target style up front (or edit the first draft yourself and feed it back as a reference).
 - **Iterate on voice:** If the output feels flat or off-brand, layer in sharper descriptors, audience details, and emotional framing in the same chat.
+- **Brainstorming & timelines:** Use TCREI to generate launch plans, icebreakers (even personalized with fun facts), or marketing ideas. Treat iteration like a conversation—once the broad outline works, narrow or expand it with follow-ups (e.g., adapting ideas for a global audience).
+- **Tables & schedules:** Specify exact columns and constraints up front (shifts per day, no back-to-back clopening, balanced totals), then export straight to Sheets for formulas or tweaks. Anonymize sensitive info (e.g., Employee 1-10 instead of real names) and follow company data policies.
+
+### Gemini for Google Workspace
+
+Use the **Ask Gemini** side panel directly inside Gmail, Docs, Sheets, Slides, Drive, and Meet so you don't have to copy-paste between tabs:
+
+- **Summarize & analyze:** Pull key points from long email threads, Docs, Slides, or Drive files.
+- **Docs & Gmail ("Help me write"):** Draft from scratch or highlight existing text to sharpen tone, expand, or trim.
+- **Sheets:** Build custom templates, format tables, visualize data, and spot trends inside the spreadsheet.
+- **Slides:** Generate custom visuals directly on a slide deck.
+- **Meet:** Generate custom call backgrounds, improve lighting/audio/video quality, and turn on translated captions.
