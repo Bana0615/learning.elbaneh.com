@@ -22,4 +22,30 @@ Uses advanced prompting techniques like prompt chaining, chain-of-thought reason
 
 ## Notes
 
-Add module notes here as you work through it.
+- **Complex projects & matching:** Upload background docs (resume, CV, published work) so the model can filter opportunities or untangle dense requirements against your actual profile. Also covers conversational iteration, building personalized AI agents, and saving prompts in a reusable library.
+
+### Prompt Chaining
+
+**Prompt chaining** links a sequence of interconnected prompts in one thread so each output becomes the building block for the next step (like assembling a jigsaw puzzle piece by piece).
+
+- **Chaining vs. iterating:** Iterating tweaks a single prompt to improve one answer. Chaining uses the approved answer to move forward to the next, bigger task (e.g., tagline -> back-cover blurb -> 6-week promo plan, or summarize missed emails -> pull urgent issues -> brainstorm solutions).
+- Works best in tools with a long context window so earlier inputs and decisions stay in working memory.
+- **Chain-of-Thought (CoT):** Ask the model to "explain your reasoning" or "go step by step" (like showing your work in math). Useful for constraints, budgets, and spotting exactly where a line of thinking went off track.
+- **Tree-of-Thought (ToT):** Ask the model to explore multiple branching paths at once (e.g., three experts pitching step by step) and backtrack if a branch stalls. Works well for abstract problems like story plotting or design exploration—and can be combined with CoT.
+- **Re-enter context when needed:** If a tool doesn't retain earlier messages, paste the approved output from step 1 into step 2 manually. Some newer models also trigger CoT/ToT automatically.
+- **Thought partner for big drafts:** Feed in long work (like a full manuscript) to critique structure and spot connections you'd miss, or generate a quick outline/first draft as a starting point and refine it in your own voice.
+
+### Meta-Prompting
+
+Using gen AI to design or improve your prompts ("automatic prompt engineering").
+
+**Prompt generation strategies (from scratch):**
+- **Direct generation:** Ask outright for a prompt to accomplish a task (e.g., "Generate a prompt to help write a job offer letter").
+- **Template request:** Ask for an outline listing the key elements a prompt for your task should include.
+- **Image / text reference:** Attach a sample image or document and ask for a prompt that recreates its style or explains its core ideas.
+- **Meta-prompt chaining:** Break the drafting of a complex prompt into smaller sub-prompts.
+
+**Prompt refinement strategies (improving an existing prompt):**
+- **Leveling up:** Ask how to rewrite your prompt to get stronger, more memorable, or more specific results.
+- **Remixing:** Combine multiple drafts into one super-prompt that keeps the best context from each.
+- **Style swap:** Ask the model to rewrite your prompt with a different mood or tone (e.g., more vivid or expressive).
