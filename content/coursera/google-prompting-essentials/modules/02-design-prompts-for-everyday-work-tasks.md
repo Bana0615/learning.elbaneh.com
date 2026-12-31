@@ -1,9 +1,9 @@
 ---
 title: Design Prompts for Everyday Work Tasks
 moduleNumber: 2
-status: In Progress
-completedDate: ""
-totalMinutes: 37
+status: Completed
+completedDate: "2026-12-31"
+totalMinutes: 85
 certificateUrl: ""
 courseUrl: "https://www.coursera.org/learn/google-design-prompts-for-everyday-work-tasks"
 ---
@@ -43,6 +43,18 @@ Use the **Ask Gemini** side panel directly inside Gmail, Docs, Sheets, Slides, D
 
 - **Summarize & analyze:** Pull key points from long email threads, Docs, Slides, or Drive files.
 - **Docs & Gmail ("Help me write"):** Draft from scratch or highlight existing text to sharpen tone, expand, or trim.
+- **Summarizing docs & meeting minutes:** Rewrite dense text (like a long return policy) into clear numbered steps. For meeting transcripts from Meet, iterate on structure—switching from speaker-grouped summaries to topic-grouped sections with attributed takeaways and clearly assigned action items makes notes much easier to act on.
 - **Sheets:** Build custom templates, format tables, visualize data, and spot trends inside the spreadsheet.
 - **Slides:** Generate custom visuals directly on a slide deck.
 - **Meet:** Generate custom call backgrounds, improve lighting/audio/video quality, and turn on translated captions.
+
+### Long Context Windows & Summarizing Reports
+
+A **long context window** lets a model process large amounts of information (more **tokens**—the text building blocks models read, from a character to parts of words) across formats at once. It also acts like working memory within the same chat thread, though closing the thread resets it.
+
+- **Use the right tool:** Tools like Google AI Studio support long documents (and let you name saved prompts for reuse). Check model token limits first.
+- **Chunking workaround:** If a tool doesn't support long inputs, paste the document in chunks, summarize each chunk, then ask it to summarize the summaries.
+- **Reference pairs:** Include both a sample document and its ideal summary so the model matches the exact style and depth you want.
+- **Tailor the explanation:** Combine a summary prompt with a persona or audience (e.g., "for a small business owner" or "9th-grade reading level").
+- **Sanity-check summaries against what you know:** Large inputs increase the chance of misinterpretations or hallucinations. Compare themes against manual work, past results, or a subject-matter expert.
+- **Chain of density prompting:** Ask for a sequence of increasingly concise summaries (or run them step by step down to a single sentence). Stepping through each pass helps catch hallucinations, shows what got trimmed, and works in reverse if you need more detail.
