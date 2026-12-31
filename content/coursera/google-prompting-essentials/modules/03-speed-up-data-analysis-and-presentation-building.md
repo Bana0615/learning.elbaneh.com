@@ -4,11 +4,13 @@ moduleNumber: 3
 status: Completed
 completedDate: "2026-12-31"
 totalMinutes: 80
-certificateUrl: ""
+certificateUrl: "/certs/coursera/google-prompting-essentials/speed-up-data-analysis-and-presentation-building.pdf"
 courseUrl: "https://www.coursera.org/learn/google-speed-up-data-analysis-and-presentation-building"
 ---
 
 Course page: [Speed Up Data Analysis and Presentation Building on Coursera](https://www.coursera.org/learn/google-speed-up-data-analysis-and-presentation-building)
+
+Challenge submission: [Course 3 Challenge on Coursera](https://www.coursera.org/learn/google-speed-up-data-analysis-and-presentation-building/assignment-submission/A9oAd/course-3-challenge)
 
 ## Overview
 
