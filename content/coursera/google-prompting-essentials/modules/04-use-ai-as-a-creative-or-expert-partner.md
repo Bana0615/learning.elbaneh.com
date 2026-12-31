@@ -3,8 +3,8 @@ title: Use AI as a Creative or Expert Partner
 moduleNumber: 4
 status: Completed
 completedDate: "2026-12-31"
-totalMinutes: 57
-certificateUrl: ""
+totalMinutes: 117
+certificateUrl: "https://www.coursera.org/account/accomplishments/verify/VPOGSB8YCPBZ"
 courseUrl: "https://www.coursera.org/learn/google-use-ai-as-a-creative-or-expert-partner"
 ---
 
